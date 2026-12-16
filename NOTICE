@@ -1,0 +1,26 @@
+plainscholar
+Copyright (c) 2026 Basharat Ali, sole author
+
+This project has two licenses.
+
+1. Code: MIT License (see LICENSE)
+   Every .py file, the plugin manifests and the tests.
+
+2. Writing rules and other text: Creative Commons Attribution-ShareAlike 4.0
+   International (see LICENSE-CC-BY-SA-4.0.txt)
+   skills/plainscholar/SKILL.md, skills/plainscholar/references/, web/, docs/,
+   examples/ and README.md.
+
+   The rules use this license because SKILL.md, references/patterns.md and
+   web/prompt.md include material adapted from "Wikipedia:Signs of AI writing" and
+   its Style, Markup and Comments subpages, by Wikipedia contributors, as read on
+   15 December 2026:
+   https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+   Changes: the lists were condensed and reorganised, and the rules, fixes and
+   examples were added.
+
+Part of the word list in scripts/scan.py was chosen from the excess vocabulary
+list by Kobak et al. (MIT License): https://github.com/berenslab/llm-excess-vocab
+
+Text that you write or edit with plainscholar is yours. Neither license applies
+to it.

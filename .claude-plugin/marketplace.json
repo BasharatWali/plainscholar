@@ -1,0 +1,12 @@
+{
+  "name": "plainscholar",
+  "description": "Academic and technical writing skill by Basharat Ali",
+  "owner": { "name": "Basharat Ali" },
+  "plugins": [
+    {
+      "name": "plainscholar",
+      "source": "./",
+      "description": "Edits papers, theses and technical docs to read like careful human work, and checks that no claim, number or citation changed."
+    }
+  ]
+}

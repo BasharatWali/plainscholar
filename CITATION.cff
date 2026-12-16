@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use plainscholar in your work, please cite it."
+title: "plainscholar: a writing skill for academic and technical text"
+type: software
+version: 2.1.0
+date-released: 2026-12-16
+authors:
+  - family-names: Ali
+    given-names: Basharat
+repository-code: "https://github.com/BasharatWali/plainscholar"
+license:
+  - MIT
+  - CC-BY-SA-4.0

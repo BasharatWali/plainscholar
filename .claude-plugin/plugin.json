@@ -1,0 +1,10 @@
+{
+  "name": "plainscholar",
+  "version": "2.1.0",
+  "description": "Edits papers, theses and technical docs to read like careful human work, and checks that no claim, number or citation changed.",
+  "author": { "name": "Basharat Ali", "url": "https://github.com/BasharatWali" },
+  "homepage": "https://github.com/BasharatWali/plainscholar",
+  "repository": "https://github.com/BasharatWali/plainscholar",
+  "license": "MIT AND CC-BY-SA-4.0",
+  "keywords": ["academic-writing", "humanizer", "technical-writing", "latex", "ieee", "thesis", "editing"]
+}

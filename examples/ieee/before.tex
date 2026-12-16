@@ -1,0 +1,176 @@
+% Fictional paper, written to test plainscholar on the IEEE two-column format.
+% The study, the numbers, the people and the references are all invented.
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,booktabs,tikz,cite}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+
+\title{Acoustic Leak Detection in Water Pipes With a Small Attention Network}
+\author{\IEEEauthorblockN{Example Author}
+\IEEEauthorblockA{Department of Examples, Fictional University}}
+\maketitle
+
+\begin{abstract}
+Water loss from buried pipes represents a crucial challenge in today's rapidly
+evolving urban landscape, underscoring the pressing need for robust detection
+solutions. In this paper, we delve into the intricate problem of acoustic leak
+detection and present a novel, lightweight, and efficient attention network
+that seamlessly classifies 4-s hydrophone recordings as leak or no leak. Our
+approach is not just accurate---it is a paradigm shift in how utilities can
+leverage acoustic data. On 2,160 recordings from 72 pipes, the network achieves
+an F1 score of 0.87 $\pm$ 0.03 under a pipe-level split, compared with 0.81
+$\pm$ 0.04 for a support vector machine, showcasing the transformative
+potential of deep learning. Notably, the score drops to 0.69 on plastic pipes,
+highlighting the importance of material-aware modeling.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Acoustic sensing, attention networks, leak detection, water distribution.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Water distribution networks serve as the backbone of modern cities, playing a
+pivotal role in public health, economic growth, and environmental
+sustainability. Leaks in these networks have garnered significant attention
+from researchers and practitioners alike~\cite{ref1,ref2}. Experts agree that
+early detection is crucial for minimizing water loss. Despite these advances,
+existing approaches face several challenges that hinder their widespread
+adoption.
+
+Traditional methods rely on correlating the signals of two sensors~\cite{ref1}.
+While effective on metal pipes, these methods struggle on plastic pipes, where
+sound is attenuated more strongly~\cite{ref3}. Recent works have leveraged deep
+learning to address this limitation~\cite{ref4,ref5,ref6}. However, these works
+split the recordings randomly, so recordings of the same pipe may appear in both
+training and test sets, potentially leading to an overestimation of performance.
+It is important to note that this doesn't necessarily mean that their
+conclusions are wrong.
+
+To bridge this gap, we propose a comprehensive framework. The main
+contributions of this paper are as follows:
+\begin{itemize}
+\item \textbf{Novel Architecture:} We introduce a small attention network with
+41,000 parameters, ensuring efficient deployment on edge devices.
+\item \textbf{Rigorous Evaluation:} We evaluate under a pipe-level split,
+fostering a more realistic assessment of generalization.
+\item \textbf{Comprehensive Analysis:} We provide valuable insights into
+performance across pipe materials, paving the way for future research.
+\end{itemize}
+
+\section{Related Work}
+\subsection{Correlation Methods}
+Correlation methods have been extensively studied in the literature. The
+authors of~\cite{ref1} proposed a generalized cross-correlation technique, and
+the approach in~\cite{ref2} enhanced it with adaptive filtering. The standard
+for field tests requires that ``the sensor shall be attached to the pipe wall
+or to a fitting in direct contact with the water column''~\cite{ref7}.
+
+\subsection{Learning-Based Methods}
+Learning-based methods have emerged as a powerful alternative. Robust principal
+component analysis was used to separate leak noise from traffic noise
+in~\cite{ref4}. A convolutional network was trained on spectrograms
+in~\cite{ref5}, demonstrating remarkable performance. Furthermore, speech
+enhancement models were adapted to hydrophone data in~\cite{ref6}, further
+underscoring the versatility of deep learning.
+
+\section{Method}
+\subsection{Data}
+The dataset encompasses 2,160 recordings of 4~s, sampled at 8~kHz, from 72
+pipes: 48 metal and 24 plastic. Each pipe contributed 30 recordings. A leak was
+confirmed by excavation for 31 of the pipes. The split is by pipe, not by
+recording: 5-fold cross-validation was performed over the 72 pipes, and it was
+repeated with 3 random seeds.
+
+\subsection{Network}
+Fig.~\ref{fig:pipeline} showcases the overall architecture of the proposed
+framework. Each recording is transformed into a log-mel spectrogram with 64
+bands. The query, key, and value matrices $Q$, $K$ and $V$ are computed from
+the spectrogram frames, and attention is applied as
+\begin{equation}
+A(Q,K,V) = \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d}}\right)V,
+\label{eq:attention}
+\end{equation}
+where $d = 32$ is the key dimension. The output of~\eqref{eq:attention} is
+averaged over time and passed to a linear classifier. The utilization of a
+single attention layer facilitates the reduction of the parameter count to
+41,000. Training was performed for 40 epochs with the Adam optimizer, a learning
+rate of $10^{-3}$ and a batch size of 32.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=9mm,every node/.style={draw,minimum height=8mm,inner sep=3mm,font=\small},>={Stealth}]
+\node (a) {Recording, 4 s};
+\node (b) [right=of a] {Log-mel, 64 bands};
+\node (c) [right=of b] {Attention, $d=32$};
+\node (d) [right=of c] {Mean over time};
+\node (e) [right=of d] {Leak / no leak};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{Overview of the proposed framework, highlighting the seamless
+integration of feature extraction and attention.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Results}
+\subsection{Overall Performance}
+Table~\ref{tab:results} presents a comprehensive comparison of the methods. The
+proposed network significantly outperforms all baselines, achieving an F1 score
+of 0.87, which underscores its effectiveness. The support vector machine
+attained 0.81 and the correlation baseline attained 0.74. The difference between
+the network and the support vector machine was significant in a paired test over
+the 15 runs ($p = 0.02$).
+
+\begin{table}[t]
+\caption{F1 Score by Pipe Material (Mean $\pm$ SD Over 15 Runs)}
+\label{tab:results}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Method & All & Metal & Plastic\\
+\midrule
+Correlation~\cite{ref1} & 0.74 $\pm$ 0.05 & 0.82 $\pm$ 0.04 & 0.52 $\pm$ 0.09\\
+Support vector machine & 0.81 $\pm$ 0.04 & 0.88 $\pm$ 0.03 & 0.63 $\pm$ 0.08\\
+Proposed & \textbf{0.87 $\pm$ 0.03} & \textbf{0.94 $\pm$ 0.02} & \textbf{0.69 $\pm$ 0.08}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect of Material and Flow Rate}
+The performance on plastic pipes was notably lower than on metal pipes (0.69
+versus 0.94). This may be due to the stronger attenuation of sound in plastic.
+However, only 24 plastic pipes were available, so the effect of material cannot
+be separated from the effect of sample size. A correlation was observed between
+flow rate and the score of the network (Spearman $\rho = 0.41$), suggesting an
+intricate interplay between hydraulic conditions and acoustic signatures. With
+a random split over recordings, the F1 score rose to 0.96, highlighting the
+critical importance of rigorous evaluation protocols.
+
+\section{Discussion and Limitations}
+The results demonstrate the potential of attention networks for leak detection.
+Despite its promising performance, the proposed framework faces several
+challenges. All of the pipes were located in one city, which may limit the
+generalizability of the findings. The recordings were made at night, when
+background noise is lower. Performance during the day was not tested. These
+limitations open up exciting avenues for future research.
+
+\section{Conclusion}
+In conclusion, this paper presented a novel attention network for acoustic leak
+detection. The proposed framework achieved an F1 score of 0.87, outperforming
+all baselines and demonstrating its robustness, efficiency, and scalability.
+Overall, this work serves as a stepping stone toward smarter, greener, and more
+resilient water infrastructure, and future work will explore multimodal sensing.
+
+\section*{Acknowledgment}
+The author thanks the Fictional Water Utility for access to the pipes. An AI
+system (ExampleBot 2) was used to draft Section~II.
+
+\begin{thebibliography}{00}
+\bibitem{ref1} A. Invented, ``Cross-correlation for leak location in buried pipes,'' \emph{Fictional J. Acoust.}, vol. 12, no. 3, pp. 101--110, 2009.
+\bibitem{ref2} B. Invented and C. Invented, ``Adaptive filtering for leak noise,'' \emph{Fictional Trans. Signals}, vol. 4, pp. 55--63, 2013.
+\bibitem{ref3} D. Invented, ``Sound attenuation in plastic pipes,'' \emph{Fictional J. Acoust.}, vol. 18, no. 1, pp. 1--9, 2015.
+\bibitem{ref4} E. Invented, ``Robust PCA for traffic noise removal,'' in \emph{Proc. Fictional Conf. Sens.}, 2019, pp. 210--215.
+\bibitem{ref5} F. Invented \emph{et al.}, ``Delving into spectrograms for leak detection,'' in \emph{Proc. Fictional Conf. Sens.}, 2021, pp. 33--40.
+\bibitem{ref6} G. Invented, ``Speech enhancement models for hydrophones,'' \emph{Fictional Trans. Signals}, vol. 13, pp. 400--409, 2022.
+\bibitem{ref7} \emph{Field Testing of Buried Pipes}, Fictional Standard 1234, 2018.
+\end{thebibliography}
+\end{document}
