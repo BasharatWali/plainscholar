@@ -139,7 +139,7 @@ FIX means the text breaks a rule. CHECK means the phrase has honest uses, so rea
 - It edits prose and doesn't check your science. It may point out a claim that your own text doesn't support, but it won't find every one.
 - The scripts match patterns and don't understand the text. The scanner flags some good sentences and misses vague ones. `compare.py` can't see every changed meaning, so read the result against your original before you submit it.
 - It can't promise that a text will pass an AI detector, and it isn't built for that. Detectors are unreliable: seven of them wrongly flagged 61% of 91 essays written by people whose first language isn't English, on average ([Liang et al., 2023](https://arxiv.org/abs/2304.02819)).
-- Several of the studies behind the rules are preprints, and most cover one field or a few models. AI habits also change with each model.
+- Several of the studies behind the rules are preprints, and most cover one field or a few models. Some 2026 counts come from Graphite, a marketing firm, and Pangram, which sells a detector; neither is peer reviewed. AI habits also change with each model.
 - The rules and word lists are for English.
 - In a PDF, two columns can come out in the wrong order when the text is copied. Use the source file.
 
@@ -196,8 +196,12 @@ Text that you write or edit with the skill is yours, and neither license applies
 ### Papers
 
 - Abdulhai, M., White, I., Wan, Y., Qureshi, I., Leibo, J. Z., Kleiman-Weiner, M., & Jaques, N. (2026). How LLMs distort our written language. *arXiv*. [arXiv:2603.18161](https://arxiv.org/abs/2603.18161)
+- Chakrabarty, T., Laban, P., & Wu, C.-S. (2025). Can AI writing be salvaged? Mitigating idiosyncrasies and improving human-AI alignment in the writing process through edits. *Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems*. [doi:10.1145/3706598.3713559](https://doi.org/10.1145/3706598.3713559)
+- Clark, T. H., Martin, M. B., & Mahowald, K. (2026). Why is AI-generated language so hard to understand? *arXiv*. [arXiv:2610.29162](https://arxiv.org/abs/2610.29162)
 - Gopen, G. D., & Swan, J. A. (1990). The science of scientific writing. *American Scientist, 78*, 550-558. [Text](https://www.cs.tufts.edu/~nr/cs257/archive/george-gopen/sci.html)
 - Jang, H., Lee, J., & Choi, K. S. (2026). SciZoom: A large-scale benchmark for hierarchical scientific summarization across the LLM era. *arXiv*. [arXiv:2603.16131](https://arxiv.org/abs/2603.16131)
+- Ju, D., Blix, H., & Williams, A. (2025). Domain regeneration: How well do LLMs match syntactic properties of text domains? *Findings of the Association for Computational Linguistics: ACL 2025*. [doi:10.18653/v1/2025.findings-acl.120](https://doi.org/10.18653/v1/2025.findings-acl.120)
+- Juzek, T. S., & Ward, Z. B. (2025). Why does ChatGPT "delve" so much? Exploring the sources of lexical overrepresentation in large language models. *Proceedings of COLING 2025*. [arXiv:2412.11385](https://arxiv.org/abs/2412.11385)
 - Kobak, D., González-Márquez, R., Horvát, E.-Á., & Lause, J. (2025). Delving into LLM-assisted writing in biomedical publications through excess vocabulary. *Science Advances, 11*(27), eadt3813. [doi:10.1126/sciadv.adt3813](https://doi.org/10.1126/sciadv.adt3813)
 - Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. *Patterns, 4*(7), 100779. [doi:10.1016/j.patter.2023.100779](https://doi.org/10.1016/j.patter.2023.100779)
 - Liu, A., & Zhu, S. (2026). The cost of perfect English: Pragmatic flattening and the erasure of authorial voice in L2 writing supported by GenAI. *arXiv*. [arXiv:2605.13055](https://arxiv.org/abs/2605.13055)
@@ -207,6 +211,10 @@ Text that you write or edit with the skill is yours, and neither license applies
 - Park, H., Jeong, G., & Kim, B. (2026). Style as a confound: False positives in AI detection of non-native academic writing. *arXiv*. [arXiv:2608.26710](https://arxiv.org/abs/2608.26710)
 - Peters, U., & Chin-Yee, B. (2025). Generalization bias in large language model summarization of scientific research. *Royal Society Open Science, 12*(4), 241776. [doi:10.1098/rsos.241776](https://doi.org/10.1098/rsos.241776)
 - Reinhart, A., Markey, B., Laudenbach, M., Pantusen, K., Yurko, R., Weinberg, G., & Brown, D. W. (2025). Do LLMs write like humans? Variation in grammatical and rhetorical styles. *Proceedings of the National Academy of Sciences, 122*(8), e2422455122. [doi:10.1073/pnas.2422455122](https://doi.org/10.1073/pnas.2422455122)
+- Russell, J., Karpinska, M., & Iyyer, M. (2025). People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text. *Proceedings of ACL 2025*. [doi:10.18653/v1/2025.acl-long.267](https://doi.org/10.18653/v1/2025.acl-long.267)
+- Shaib, C., Chakrabarty, T., Garcia-Olano, D., & Wallace, B. C. (2025). Measuring AI "slop" in text. *arXiv*. [arXiv:2509.19163](https://arxiv.org/abs/2509.19163)
+- Sun, M., Yin, Y., Xu, Z., Kolter, J. Z., & Liu, Z. (2025). Idiosyncrasies in large language models. *Proceedings of ICML 2025*. [arXiv:2502.12150](https://arxiv.org/abs/2502.12150)
+- Zamaraeva, O., Gude, A., Santos-Ríos, R., & Gómez-Rodríguez, C. (2026). I would rather quit NLP than read another paper like this: The rise of antithesis in NLP papers. *arXiv*. [arXiv:2610.10092](https://arxiv.org/abs/2610.10092)
 - Zhao, Z., Wang, Y., Stuart, T., De Vaan, M., Ginsparg, P., & Yin, Y. (2026). LLM hallucinations in the wild: Large-scale evidence from non-existent citations. *arXiv*. [arXiv:2605.07723](https://arxiv.org/abs/2605.07723)
 
 ### Style guides and writing resources
@@ -221,4 +229,13 @@ Text that you write or edit with the skill is yours, and neither license applies
 - Procida, D. *Diátaxis*. [diataxis.fr](https://diataxis.fr/)
 - University of Manchester. *Academic Phrasebank: Being cautious*. [phrasebank.manchester.ac.uk](https://www.phrasebank.manchester.ac.uk/using-cautious-language/)
 - UNC Writing Center. *Literature Reviews*. [writingcenter.unc.edu](https://writingcenter.unc.edu/tips-and-tools/literature-reviews/)
-- Wikipedia contributors. *Wikipedia:Signs of AI writing*. [en.wikipedia.org](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), read 15 December 2026.
+- Wikipedia contributors. *Wikipedia:Signs of AI writing*. [en.wikipedia.org](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), read 15 and 23 December 2026.
+- Wikipedia contributors. *Wikipedia:Signs of AI use in comments*. [en.wikipedia.org](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_use_in_comments), read 23 December 2026.
+
+### AI developers and industry analyses
+
+- Anthropic. Prompting guides for Claude Fable 5.1, Claude Fable 5.2 and Claude Opus 5. [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), read 23 December 2026.
+- Anthropic. *Claude.ai system prompt for Claude Opus 5.6*, 21 December 2026. [platform.claude.com](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-6)
+- Druck, G., Paredes, J. L., & Smith, E. (2026). *AI tells*, 16 September 2026, and *AI tells: Opus 5.5 update*, 1 October 2026. Graphite. [graphite.io](https://graphite.io/five-percent/research/ai-tells)
+- OpenAI. *Model Spec*, version of 18 December 2025. [model-spec.openai.com](https://model-spec.openai.com/2025-12-18.html)
+- Pangram Labs. *9 signs of AI writing*, updated November 2026. [pangram.com](https://www.pangram.com/signs-of-ai-writing)

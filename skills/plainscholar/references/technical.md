@@ -71,7 +71,7 @@ Start with the decision or the question. Give the constraint that forced it, the
 
 ## 8. Release notes and commits
 
-Say what changed for the user, then what they have to do. "Fixed a crash when the file is empty" is better than "Improved stability and robustness". Commit subjects are one short line. No sentence about what the change preserves.
+Say what changed for the user, then what they have to do. "Fixed a crash when the file is empty" is better than "Improved stability and robustness". Commit subjects are one short line. Wikipedia's editors find that AI change notes follow a formula, so leave out its parts: what the change preserves, retains or avoids; assurances that it follows a guideline or style; a claim that sources are verified or reliable; every parameter name with its markup; and the obvious reason ("to address review feedback"). Name the review comment or issue number instead when there is one.
 
 ## 9. What to check
 

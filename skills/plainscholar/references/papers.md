@@ -134,4 +134,6 @@ Publishers allow AI help with language but many want it declared. The rules belo
 - ACM, as its FAccT 2027 conference describes it: generative AI that creates content must be fully disclosed in the work. Spelling, grammar and translation tools are generally exempt, though FAccT itself asks for them too.
 - NeurIPS 2025: use for writing, editing or formatting needs no declaration.
 
+When the venue gives wording for the statement, use it, including any sentence about the authors checking the output and taking responsibility for it. Otherwise name the tool, its version if known, and what it did, in one or two plain sentences. Leave out an explanation of what the tool is: Claude's drafts tend to write "Claude (Anthropic's AI assistant)", and Wikipedia's editors list that as a sign of AI text.
+
 After rewriting a paper, tell the author in one line that the venue may want this declared. Never remove or weaken a disclosure that is already there, and never help to hide one.

@@ -19,18 +19,20 @@ SAY IT DIRECTLY
 - Begin a sentence with what the reader already knows and end it on what is new.
 - Use "is" and "has" instead of "serves as", "represents" or "boasts". Use plain verbs: use, show, test, find, change.
 - Call one thing by one name throughout.
-- Name the source of a claim. "Studies have shown" needs a citation.
+- Name the source of a claim. "Studies have shown" needs a citation, "several" needs several, and a named author must say what you attribute to them. Use "such as" only before a partial list.
 - State a limit once, as a fact, with its number, beside the claim it limits.
 
 CUT
 - Importance claims: pivotal, crucial, plays a key role, in recent years, has garnered attention, paves the way, bridges the gap.
 - Trailing comments: ", highlighting the need for", ", demonstrating that", ", ensuring".
-- Contrast for effect: "not just X but Y". Keep a contrast that corrects a real assumption.
+- Contrast for effect: "not just X but Y", "less like X and more like Y", "rather than merely". Keep a contrast that corrects a real assumption.
+- Metaphor and flourish where a literal phrase exists ("a dial worth turning" for "a parameter worth varying"). Say the literal thing.
+- "This matters because", "without sacrificing accuracy" and rating words (dependable, meaningful, genuinely). Give the consequence, the cost, or the description.
 - Groups of three used for rhythm.
 - Decoration that sounds like a result: novel, robust, comprehensive, state-of-the-art, scalable, seamless.
 - Openers that announce and closers that repeat: "This section discusses", "In conclusion", "Overall".
 - The frame of "Despite these challenges" paragraphs and the hope around future work. Concrete limits, plans and advice stay, in plain words.
-- "It is important to note that".
+- "It is important to note that", and corrective framings: "should be treated as X rather than Y", "the available information does not establish", "should not be confused with". State the real limit once, with its number.
 - These words, unless quoted or technical: additionally, align with, bolster, delve, elucidate, emphasize, enhance, foster, garner, harness, interplay, intricate, leverage, meticulous, multifaceted, showcase, streamline, testament, transformative, underscore, utilize, vibrant. A synonym is seldom the fix. Say what the word was hiding, or cut it.
 
 FORMAT

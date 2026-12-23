@@ -34,6 +34,33 @@ class Catches(unittest.TestCase):
             with self.subTest(pattern):
                 self.assertIn(pattern, found(text))
 
+    def test_signs_added_in_december_2026(self):
+        fixes = {
+            "lecturing or disclaimer": "The figures should be treated as indicative rather than final.",
+            "inflated importance": "The distinction matters because the tests differ.",
+            "letter phrase": "If there are specific issues, please point them out.",
+            "self-praising change note": "Revised the intro to ensure it adheres to the style guide.",
+            "placeholder": "Add PASTE_LINK_HERE before sending.",
+            "pasted chat log": "You said: write a bio",
+            "chatbot citation debris": "It opened in 2001 [attached_file:1].",
+            "flagging importance": "This matters because the pump fails in winter.",
+            "less X, more Y": "The shed feels less like a store and more like a club.",
+            "box-drawing character": "Inputs \u2500 outputs",
+            "pointing at the source": "Based on the text, the shop opened in 1998.",
+        }
+        for pattern, text in fixes.items():
+            with self.subTest(pattern):
+                self.assertIn(pattern, found(text))
+        checks = {
+            "source narration": "Records identify him as the founder.",
+            "corrective framing": "The stoat should not be confused with the weasel.",
+            "free-lunch claim": "It cuts cost without sacrificing speed.",
+            "stock transition": "Looking ahead, the club will add a second room.",
+        }
+        for pattern, text in checks.items():
+            with self.subTest(pattern):
+                self.assertIn(pattern, found(text, "CHECK"))
+
     def test_even_sentences_get_a_note(self):
         notes = scan.scan("The cat sat on the mat. " * 9)["notes"]
         self.assertTrue(any("same length" in n for n in notes))
@@ -43,6 +70,11 @@ class LeavesAlone(unittest.TestCase):
     def test_clean_text(self):
         text = "The library has 340 tools. Members pay $20 a year and can borrow five at a time (for a week)."
         self.assertEqual(scan.scan(text)["hits"], [])
+
+    def test_words_wikipedia_withdrew(self):
+        # the mid-2026 list was removed from the page on 2026-12-23 for lack of a source
+        text = "The challenge was clear. Prices rose quietly and steadily, which matters in practice."
+        self.assertEqual(found(text) | found(text, "CHECK"), set())
 
     def test_code_links_and_front_matter(self):
         text = "---\ntitle: a — b\n---\nRun `leverage — x`.\n\n```\ndelve —\n```\n[site](https://example.com/delve)\n"

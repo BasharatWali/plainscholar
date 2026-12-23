@@ -1,6 +1,6 @@
 {
   "name": "plainscholar",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Edits papers, theses and technical docs to read like careful human work, and checks that no claim, number or citation changed.",
   "author": { "name": "Basharat Ali", "url": "https://github.com/BasharatWali" },
   "homepage": "https://github.com/BasharatWali/plainscholar",

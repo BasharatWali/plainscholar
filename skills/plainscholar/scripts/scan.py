@@ -30,9 +30,12 @@ RULES = [
     (FIX, "curly quote", r"[\u201c\u201d\u2018\u2019]", 0),
     (FIX, "bold label bullet", r"^\s*(?:[-*+\u2022]|\d+[.)])\s+(?:\*\*|__)[^*_\n]{1,80}(?:\*\*|__)", re.M),
     (FIX, "emoji", r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B06\u2B07]", 0),
+    (FIX, "box-drawing character", r"[\u2500-\u257F]", 0),
+    (CHECK, "arrow in prose", r"[\u2192\u21D2\u27F6]", 0),
     (FIX, "symbol bullet", r"^\s*[\u2192\u25B8\u25BA\u279C\u27A4]\s", re.M),
     (FIX, "divider line", r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$", re.M),
     (CHECK, "bold in text", r"(?<!\*)\*\*[^*\n]+\*\*", 0),
+    (CHECK, "italics in text", r"(?<![*\w])\*(?=[^\s*])[^*\n]{1,60}(?<=[^\s*])\*(?![*\w])|(?<![_\w])_(?=[^\s_])[^_\n]{1,60}(?<=[^\s_])_(?![_\w])", 0),
 
     # vocabulary
     (FIX, "AI word", r"\b(?:additionally|bolster(?:s|ed|ing)?|crucial(?:ly)?|deep dives?|delv(?:e|es|ed|ing)|"
@@ -40,9 +43,8 @@ RULES = [
                      r"pivotal|showcas(?:e|es|ed|ing)|tapestry|testament|vibrant|leverag(?:e|es|ed|ing)|"
                      r"foster(?:s|ed|ing)?|underscor(?:es|ed|ing)|align(?:s|ed|ing)? with|emphasi[sz](?:e|es|ed|ing)|"
                      r"enhanc(?:e|es|ed|ing)|highlight(?:s|ed|ing) (?:the|how|that|its|their|a|an|our)|enduring)\b", I),
-    (CHECK, "possible AI word", r"\b(?:robust(?:ly|ness)?|landscapes?|valuable|key|challeng(?:e|es|ing)|clearer|dependable|"
-                                r"echo(?:ed|es)|matters|practical|prioriti[sz](?:e|es|ed|ing)|quietly|steady|universally|"
-                                r"highlights?|comprehensive|notably|consequently|moreover|furthermore)\b", I),
+    (CHECK, "possible AI word", r"\b(?:robust(?:ly|ness)?|landscapes?|valuable|key|dependable|prioriti[sz](?:e|es|ed|ing)|"
+                                r"resonat(?:e|es|ed|ing) with|highlights?|comprehensive|notably|consequently|moreover|furthermore)\b", I),
     (FIX, "ad copy", r"\b(?:groundbreaking|game[- ]chang(?:er|ing)|cutting[- ]edge|seamless(?:ly)?|nestled|in the heart of|"
                      r"renowned|breathtaking|boasts|diverse array|rich (?:history|heritage|tapestry|culture)|"
                      r"commitment to|passionate about|actionable insights?|valuable insights?|unlock(?:s|ing)? the)\b", I),
@@ -51,7 +53,8 @@ RULES = [
                      r"burgeoning|grappl(?:e|es|ing) with|underexplored|uncharted|surmount(?:s|ed|ing)?|amidst|juxtaposed|"
                      r"realms?|noteworthy|palpable|camaraderie|cacophony)\b", I),
     (CHECK, "possible AI word", r"\b(?:encompass(?:es|ed|ing)?|nuanced?s?|streamlin(?:e|es|ed|ing)|empower(?:s|ed|ing)?|"
-                                r"exhibit(?:s|ed|ing)?|remarkabl[ey]|promising|pioneering|impactful)\b", I),
+                                r"exhibit(?:s|ed|ing)?|remarkabl[ey]|promising|pioneering|impactful|surpass(?:es|ed|ing)?|"
+                                r"comprehend(?:s|ed|ing)?|advancements|paramount|transcend(?:s|ed|ing)?|tailored to)\b", I),
     (CHECK, "stiff word", r"\b(?:utili[sz](?:e|es|ed|ing)|authored|facilitat(?:e|es|ed|ing)|commenc(?:e|es|ed)|"
                           r"endeavou?r(?:s|ed)?|relocated|passed away)\b", I),
 
@@ -59,19 +62,34 @@ RULES = [
     (FIX, "inflated importance", r"\b(?:stands? as|serv(?:es|ed|ing) as a (?:testament|reminder)|turning point|"
                                  r"set(?:s|ting)? the stage for|evolving landscape|indelible mark|deeply rooted|"
                                  r"play(?:s|ed|ing)? an? (?:\w+ )?(?:key|vital|significant|important|central|major|critical|pivotal|crucial) role|"
-                                 r"in today's (?:\w+ )*world|reflects? (?:a )?broader|marks? a (?:\w+ )?(?:shift|milestone|moment))\b", I),
+                                 r"in today's (?:\w+ )*world|reflects? (?:a )?broader|marks? a (?:\w+ )?(?:shift|milestone|moment)|"
+                                 r"(?:is|was|remains|serves as) a (?:\w+ )?reminder (?:of|that)|focal point|"
+                                 r"(?:the|this) (?:distinction|difference) (?:matters|is (?:important|significant)))\b", I),
     (FIX, "shaped discussions", r"\b(?:shap|prompt|spark|generat|rais)(?:e|es|ed|ing) (?:\w+ )?"
                                 r"(?:discussions?|debates?|conversations?|reflection)\b", I),
     (FIX, "-ing tail", r",\s+(?:thereby |thus |further |while )?(?:highlighting|underscoring|emphasi[sz]ing|ensuring|reflecting|"
                        r"symboli[sz]ing|contributing to|fostering|cultivating|showcasing|demonstrating|enhancing|"
-                       r"solidifying|reinforcing|paving|underlining|cementing)\b", I),
+                       r"solidifying|reinforcing|paving|underlining|cementing|encompassing)\b", I),
     (CHECK, "possible -ing tail", r",\s+(?:thereby |thus |further )?(?:making|enabling|allowing|providing|offering|"
                                   r"creating|helping|giving|marking|driving|facilitating|achieving|outperforming|surpassing|"
                                   r"leading to|resulting in|suggesting|indicating|revealing)\b", I),
     (FIX, "vague authority", r"\b(?:experts (?:argue|agree|say|believe|suggest)|observers (?:have )?(?:noted?|cited?|say)|"
                              r"industry reports|(?:many|some) (?:critics|scholars|researchers) (?:argue|believe|say)|"
                              r"studies (?:have )?shown?|research (?:has )?shown?|it is widely)\b", I),
-    (CHECK, "vague link", r"\b(?:associated with|in connection (?:with|to)|in association with|connected (?:with|to))\b", I),
+    (CHECK, "vague link", r"\b(?:associated with|in connection (?:with|to)|in association with|connected (?:with|to)|"
+                          r"began (?:his|her|their|its) career as|ventured into)\b", I),
+    (CHECK, "source narration", r"\b(?:records?|databases?|listings?|filings?|registr(?:y|ies)|directory|profile|website) "
+                                r"(?:identif(?:y|ies)|lists?|describes?) (?:\w+ ){1,5}as\b|"
+                                r"\b(?:is|are|was|were) (?:identified|listed|described) (?:by|in) (?:the )?(?:\w+ ){1,5}as\b", I),
+    # tells measured against human articles by Graphite (2026)
+    (FIX, "flagging importance", r"\bmatters because\b|\b(?:this|that) matters\b", I),
+    (CHECK, "flagging importance", r"\bwhy (?:\w+ ){1,3}matters\b|\bmatters (?:most|more than)\b|\bjust as important\b|"
+                                   r"\babsolutely (?:essential|critical|vital)\b", I),
+    (CHECK, "rating word", r"\b(?:genuine(?:ly)?|meaningful(?:ly)?|profound(?:ly)?|immense(?:ly)?|incredibl[ey]|thoughtful(?:ly)?)\b", I),
+    (CHECK, "free-lunch claim", r"\bwithout (?:sacrificing|compromising|losing|requiring)\b", I),
+    (CHECK, "stock transition", r"\b(?:adds? (?:another|a new|an extra) layer|another dimension|looking ahead|what comes next|"
+                                r"together,? these)\b", I),
+    (CHECK, "stock superlative", r"\b(?:the single most|perhaps the most|one of the best)\b", I),
     (FIX, "notability claim", r"\b(?:independent coverage|media outlets|(?:social media|digital|online) presence)\b", I),
     (FIX, "challenges formula", r"\b(?:despite (?:these|its|their|this) (?:\w+ )?(?:challenges?|limitations?|success|obstacles)|"
                                 r"faces? (?:several|many|numerous|significant|new) challenges|future (?:outlook|prospects))\b", I),
@@ -79,34 +97,50 @@ RULES = [
                                      r"(?:not(?:e|ing)|remember(?:ing)?|mention(?:ing)?|differentiate)|"
                                      r"based on (?:the )?available information|"
                                      r"does not (?:by itself |necessarily )?establish that|"
-                                     r"should be (?:treated|interpreted|viewed|understood|seen) as)\b", I),
+                                     r"should be (?:treated|interpreted|viewed|understood|seen|read|presented) as|"
+                                     r"(?:the )?(?:available|provided) (?:information|sources|evidence|search results) (?:does|do) not "
+                                     r"(?:by (?:itself|themselves) )?(?:establish|confirm|show)|"
+                                     r"in the (?:provided|available) (?:sources|search results|text)|"
+                                     r"not widely (?:available|documented|disclosed|reported)|"
+                                     r"(?:while |although )?specific details (?:are|remain) (?:limited|scarce)|"
+                                     r"maintains a low profile|keeps (?:his|her|their) personal (?:life|details) private|"
+                                     r"(?:there(?:'s| is) )?no one-size-fits-all)\b", I),
+    (CHECK, "corrective framing", r"\bshould not be confused with\b", I),
+    (FIX, "pointing at the source", r"(?:^|(?<=[.!?]\s))(?:Based on|According to) the (?:provided )?(?:text|document|passage|article|information)\b", re.M | I),
     (FIX, "recap or announcement", r"(?:^|(?<=[.!?]\s))(?:In summary|In conclusion|To summari[sz]e|To sum up|Overall|Ultimately|"
                                    r"In essence|Here's the thing|Let's dive in|At its core)\b", re.M),
 
     # grammar
     (CHECK, "dodging is/has", r"\b(?:serv(?:es|ed) as|functions? as|acts? as|represents|holds the distinction|"
-                              r"features (?:an?|the|several|many|\d+)|offers|refers to)\b", I),
+                              r"features (?:an?|the|several|many|\d+)|offers|refers to|operates as|maintains an?)\b", I),
     (FIX, "not only/just X but Y", r"\bnot (?:only|just|merely|simply)\b[^.!?\n]{1,160}?(?:\bbut\b|;|[,\u2014]\s*(?:it|they|this|that)(?:'s|'re| is| are)\b)", I),
     (FIX, "not X, it's Y", r"\b(?:is|are|was|were)(?:n't| not)\b[^.!?\n]{1,90}[,;.]\s+(?:it|they|this|that)(?:'s|'re| is| are| was| were)\b", I),
     (FIX, "no X, no Y", r"\bno \w+(?: \w+)?, no \w+", I),
+    (FIX, "less X, more Y", r"\bless like (?:an? |the )?(?:\w+ ){1,3}(?:and|but) more like\b|\brather than (?:merely|simply|just)\b|"
+                            r"\bis more than (?:just )?an? (?:\w+ ){1,3}(?:it|they)(?:'s| is| are)\b", I),
     (CHECK, "possible not X but Y", r"\bnot (?:an? |the )?[\w'-]+(?: [\w'-]+){0,5},? but\b", I),
-    (CHECK, "rather than / instead of", r"\b(?:rather than|instead of)\b", I),
+    (CHECK, "rather than", r"\brather than\b", I),
 
     # chatbot and letter phrases
     (FIX, "chatbot phrase", r"\b(?:certainly!|of course!|absolutely!|great question|you're absolutely right|"
-                            r"(?:i )?hope this helps|let me know if|would you like me to|feel free to|"
+                            r"(?:i )?hope this helps|let me know if|would you like me to|feel free to|sure! here(?:'s| is)|"
                             r"(?:i'm|i am|i'd be|i would be|i will be) (?:more than )?happy to|"
                             r"as an ai (?:language )?(?:model|assistant)|as a large language model|as of my last)(?!\w)", I),
     (FIX, "letter phrase", r"\b(?:hope this (?:message|email|e-mail|letter)? ?finds you|i am writing to|i'm writing to|"
                            r"thank you for your time and consideration|(?:do not|don't) hesitate to|"
                            r"i respectfully|i understand (?:your concern|the importance)|"
-                           r"i am committed to|i have carefully reviewed|apologi[sz]e for any)\b", I),
+                           r"i am committed to|i have carefully reviewed|apologi[sz]e for any|i have taken the time to|"
+                           r"if (?:there are|you have) (?:any )?specific (?:issues|concerns|areas|examples|passages|sections)|"
+                           r"(?:i|we) (?:would )?(?:appreciate|welcome) any (?:further |additional )?(?:feedback|guidance|input|suggestions)|"
+                           r"my (?:intention|intent|aim|goal) (?:is|was) not to)\b", I),
     (CHECK, "letter phrase", r"\b(?:to clarify|concrete (?:evidence|examples?)|(?:my|our) (?:goal|aim|intention) is to|"
                              r"(?:going|moving) forward)\b", I),
     (FIX, "self-praising change note", r"\b(?:improv|enhanc|refin)\w* (?:the )?(?:clarity|flow|readability)\b|"
-                                       r"\bwhile (?:preserving|retaining|maintaining)\b", I),
+                                       r"\bwhile (?:preserving|retaining|maintaining)\b|\bwhile keeping (?:the |its |their |all )?(?:original|existing)\b|"
+                                       r"\bensur\w* (?:that )?(?:\w+ ){0,4}(?:adheres?|complies|conforms?) (?:to|with)\b|"
+                                       r"\badded (?:verified|reliable|independent|sourced) (?:information|content|details|sources)\b", I),
     (FIX, "placeholder", r"\[(?:your|insert|add|describe|name|date|link|company|recipient)\b[^\]]*\](?!\()|\b\d{4}-XX-XX\b|"
-                         r"INSERT_\w+", I),
+                         r"(?:INSERT|PASTE|REPLACE)_\w+", I),
 ]
 
 # papers, theses and proposals
@@ -159,7 +193,10 @@ ABSTRACT_WORDS = ("across additionally comprehensive crucial enhancing exhibited
 # checked on the raw text, because these live inside URLs and markup
 RAW_RULES = [
     (FIX, "chatbot citation debris", r"oaicite|contentReference|turn\d+search\d+|\[cite: ?\d|grok_card|"
-                                     r"utm_source=(?:chatgpt|openai|copilot)|referrer=grok", I),
+                                     r"utm_source=(?:chatgpt|openai|copilot)|referrer=grok|oai_citation|\[(?:attached_file|web):\d+\]|"
+                                     r"ppl-ai-file-upload|:::writing\{", I),
+    (FIX, "private-use character (chatbot citation marker?)", r"[\uE000-\uF8FF]", 0),
+    (FIX, "pasted chat log", r"^(?:You said|ChatGPT said|Claude said|Gemini said|Copilot said):", re.M | I),
 ]
 
 

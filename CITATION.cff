@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use plainscholar in your work, please cite it."
 title: "plainscholar: a writing skill for academic and technical text"
 type: software
-version: 2.1.0
-date-released: 2026-12-16
+version: 2.2.0
+date-released: 2026-12-24
 authors:
   - family-names: Ali
     given-names: Basharat
